@@ -130,6 +130,19 @@ class TestZonesToCommunes:
         assert communes == ["TOUHO", "MONT-DORE"]
         assert unknown == []
 
+    def test_zones_issue_125(self):
+        """Coupures 4G du 01/12/2026 : Païta (Timbia, Karikaté) et Nouméa (Tina, PK7) (issue #125)."""
+        cases = [
+            ("Timbia (lotissements Sud et Ouest), Hauts de Karikaté", ["PAITA"]),
+            ("Tina sur mer, PK7, Normandie", ["NOUMEA"]),
+            ("Tina Golf", ["NOUMEA"]),
+            ("Karikaté", ["PAITA"]),
+        ]
+        for raw, expected in cases:
+            communes, unknown = _zones_to_communes(_split_zones(raw))
+            assert communes == expected
+            assert unknown == []
+
     def test_genuinely_unknown_zone(self):
         communes, unknown = _zones_to_communes(["ZoneInexistante"])
         assert communes == []
