@@ -17,7 +17,15 @@
         "INTERNET_MOBILE",
         "FIBRE_OPTIQUE",
         "RESEAU_CUIVRE",
-        "LIAISONS_CELERIS_ETHERNET"
+        "LIAISONS_CELERIS_ETHERNET",
+        "IMOD",
+        "RECHARGES",
+        "ESIM",
+        "REVENDEURS",
+        "CSNO",
+        "NUMEROS_COURTS",
+        "APPLICATION_HELIA_NC",
+        "A_DETERMINER"
       ],
       "title": "Service",
       "type": "string"

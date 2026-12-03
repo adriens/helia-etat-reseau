@@ -14,6 +14,7 @@ from helia_etat_reseaux.scraper import (
     _parse_date_range,
     _split_zones,
     _to_iso,
+    _transform,
     _zones_to_communes,
     parse_items,
     scrape_maintenances,
@@ -47,6 +48,14 @@ class TestSplitZones:
         """Une « ) » orpheline ne doit pas empêcher le split sur les virgules."""
         result = _split_zones("Hôtel Le Méridien, Pointe Magnin, Château Royal)")
         assert result == ["Hôtel Le Méridien", "Pointe Magnin", "Château Royal"]
+
+    def test_slash_separator(self):
+        """« Touho/Poindimié » : le slash sépare deux zones (issue #128)."""
+        assert _split_zones("Touho/Poindimié") == ["Touho", "Poindimié"]
+        assert _split_zones("Touho / Poindimié, Hienghène") == ["Touho", "Poindimié", "Hienghène"]
+
+    def test_slash_inside_parentheses_not_split(self):
+        assert _split_zones("Nouméa (Ducos/Magenta)") == ["Nouméa (Ducos/Magenta)"]
 
     def test_strips_whitespace(self):
         result = _split_zones("  NOUMEA  ,  DUMBEA  ")
@@ -129,6 +138,20 @@ class TestZonesToCommunes:
         communes, unknown = _zones_to_communes(zones)
         assert communes == ["TOUHO", "MONT-DORE"]
         assert unknown == []
+
+    def test_zones_issue_128(self):
+        """Ouégoa avec détail parenthésé et « Touho/Poindimié » (issue #128)."""
+        cases = [
+            (
+                "Ouégoa (Paimboas, Ouégoa,tribu de Wahone dans la vallée de Paimboa)",
+                ["OUEGOA"],
+            ),
+            ("Touho/Poindimié", ["TOUHO", "POINDIMIE"]),
+        ]
+        for raw, expected in cases:
+            communes, unknown = _zones_to_communes(_split_zones(raw))
+            assert communes == expected
+            assert unknown == []
 
     def test_zones_issue_125(self):
         """Coupures 4G du 01/12/2026 : Païta (Timbia, Karikaté) et Nouméa (Tina, PK7) (issue #125)."""
@@ -494,3 +517,18 @@ class TestScrapeMaintenancesMocked:
             second = {m.id for m in scrape_maintenances()}
 
         assert first == second, "Les ids ne sont pas stables entre deux scrapes du même HTML"
+
+
+class TestImpactsVides:
+    def test_empty_impacts_gives_a_determiner(self):
+        """Champ « Impacts » vide sur helia.nc → service et impact A_DETERMINER (issue #128)."""
+        item = {
+            "date": "08 décembre 2026",
+            "Créneau d'intervention": "10h00 à 12H00",
+            "Zone concernée": "Touho/Poindimié",
+            "Impacts": "",
+        }
+        m = _transform(item, "2026-12-04T00:00:00+11:00")
+        assert m.services == [Service.A_DETERMINER]
+        assert m.impact == Impact.A_DETERMINER
+        assert m.communes_concernees == ["TOUHO", "POINDIMIE"]
