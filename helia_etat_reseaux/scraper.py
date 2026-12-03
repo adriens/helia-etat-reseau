@@ -143,6 +143,8 @@ ZONE_TO_COMMUNE: dict[str, str] = {
     "Malabou": "POUM",
     "Karembe": "KOUMAC",
     "Pouebo": "POUEBO",
+    "Ouégoa": "OUEGOA",
+    "Ouegoa": "OUEGOA",
     "Poum": "POUM",
     "Tiabet": "POUM",
     "Belep": "BELEP",
@@ -380,6 +382,9 @@ def _split_zones(zones_str: str) -> list[str]:
             if depth > 0:
                 depth -= 1
                 chars.append(c)
+        elif depth == 0 and c == "/":
+            # « Touho/Poindimié » : le slash sépare deux zones
+            chars.append(",")
         elif depth == 0 and zones_str[i : i + 4] == " et ":
             # « route entre Kuto et l'aérodrome » : le « et » appartient à la zone
             segment = "".join(chars).rsplit(",", 1)[-1]
@@ -564,6 +569,9 @@ def _transform(item: dict, scraped_at: str) -> Maintenance:
     if not communes:
         raise ValueError(f"Aucune commune reconnue — zones brutes : {_parse_zone_field(zone_raw)}")
     services, impact = _parse_impacts(impacts_raw)
+    if not services:
+        # Champ « Impacts » vide ou non interprétable sur helia.nc
+        services = ["A_DETERMINER"]
 
     duree_fenetre = int(
         (datetime.fromisoformat(ts_fin) - datetime.fromisoformat(ts_debut)).total_seconds() // 60

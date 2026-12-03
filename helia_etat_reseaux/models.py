@@ -87,6 +87,7 @@ class Service(StrEnum):
     CSNO = "CSNO"
     NUMEROS_COURTS = "NUMEROS_COURTS"
     APPLICATION_HELIA_NC = "APPLICATION_HELIA_NC"
+    A_DETERMINER = "A_DETERMINER"
 
     @classmethod
     def __get_pydantic_json_schema__(cls, schema: CoreSchema, handler: Any) -> JsonSchemaValue:
@@ -107,6 +108,7 @@ class Service(StrEnum):
             "CSNO": "Saisie côté CSNO",
             "NUMEROS_COURTS": "Numéros courts (services spéciaux)",
             "APPLICATION_HELIA_NC": "Application mobile Helia NC",
+            "A_DETERMINER": "Service impacté non précisé par helia.nc (champ « Impacts » vide)",
         }
         return js
 
