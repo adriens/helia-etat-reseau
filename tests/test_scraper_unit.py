@@ -139,6 +139,13 @@ class TestZonesToCommunes:
         assert communes == ["TOUHO", "MONT-DORE"]
         assert unknown == []
 
+    def test_zones_issue_131(self):
+        """« Usine Prony » : usine Prony Resources, Baie Nord, Mont-Dore (issues #131, #132)."""
+        for raw in ("Usine Prony", "Prony"):
+            communes, unknown = _zones_to_communes(_split_zones(raw))
+            assert communes == ["MONT-DORE"]
+            assert unknown == []
+
     def test_zones_issue_128(self):
         """Ouégoa avec détail parenthésé et « Touho/Poindimié » (issue #128)."""
         cases = [
