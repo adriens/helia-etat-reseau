@@ -54,6 +54,8 @@ ZONE_TO_COMMUNE: dict[str, str] = {
     "TADINE (Maré)": "MARE",
     "La Coulée": "MONT-DORE",
     "Plum": "MONT-DORE",
+    "Prony": "MONT-DORE",
+    "Usine Prony": "MONT-DORE",
     "Cosmogolf": "MONT-DORE",
     "Koghis": "MONT-DORE",
     "Kafeate": "MONT-DORE",
