@@ -237,11 +237,14 @@ ZONE_TO_COMMUNE: dict[str, str] = {
     "Tiouandé": "TOUHO",
     "Saint Louis": "MONT-DORE",
     "Saint-Louis": "MONT-DORE",
+    "Tribu de Kélé": "MOINDOU",
+    "Kélé": "MOINDOU",
 }
 
 # Libellés génériques sans commune propre (« Koulnoué, Village, Pindache ») :
-# ignorés sans être signalés comme zones inconnues
-GENERIC_ZONES = {"Village", "Tribus"}
+# ignorés sans être signalés comme zones inconnues.
+# « RT1 » (route territoriale 1) traverse plusieurs communes de la côte ouest.
+GENERIC_ZONES = {"Village", "Tribus", "RT1"}
 
 MONTHS = {
     "janvier": 1,

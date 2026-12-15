@@ -146,6 +146,12 @@ class TestZonesToCommunes:
             assert communes == ["MONT-DORE"]
             assert unknown == []
 
+    def test_zones_issue_135(self):
+        """« Tribu de Kélé, RT1 » : tribu de Moindou, RT1 générique (issue #135)."""
+        communes, unknown = _zones_to_communes(_split_zones("Tribu de Kélé, RT1"))
+        assert communes == ["MOINDOU"]
+        assert unknown == []
+
     def test_zones_issue_128(self):
         """Ouégoa avec détail parenthésé et « Touho/Poindimié » (issue #128)."""
         cases = [
