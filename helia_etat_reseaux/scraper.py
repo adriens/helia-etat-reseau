@@ -299,8 +299,12 @@ def parse_items(html: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     items = []
     for block in soup.find_all("div", class_="collapse-item"):
+        body = block.find("div", class_="collapse-body")
+        if body is None:
+            # Bloc sans corps : état vide « Aucune maintenance programmée »
+            continue
         date_raw = block.find("p", class_="title-accordion").get_text(strip=True)
-        for ul in block.find("div", class_="collapse-body").find_all("ul"):
+        for ul in body.find_all("ul"):
             fields: dict[str, str] = {}
             for li in ul.find_all("li", recursive=False):
                 label_tag = li.find("strong")
