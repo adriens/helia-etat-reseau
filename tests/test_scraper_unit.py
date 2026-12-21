@@ -394,6 +394,16 @@ class TestParseItems:
         for item in parse_items(fixture_html):
             assert item["Zone concernée"].strip()
 
+    def test_aucune_maintenance_programmee(self):
+        html = """
+        <div class="collapse-item" data-component-id="ui_suite_akabia:collapse">
+          <div class="collapse-header"><div class="left">
+            <p class="title-accordion" role="heading" aria-level="3">Aucune maintenance programmée</p>
+          </div></div>
+        </div>
+        """
+        assert parse_items(html) == []
+
 
 # ── scrape_maintenances (avec mock HTTP) ──────────────────────────────────────
 
